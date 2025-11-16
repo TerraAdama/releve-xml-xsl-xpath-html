@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"> 
+    <xs:element name="releve">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dateReleve" minOccurs="1" maxOccurs="1" type="xs:date"></xs:element>
+                <xs:element name="solde" minOccurs="1" maxOccurs="1" type="xs:double"></xs:element>
+                <xs:element name="operations" minOccurs="1" maxOccurs="1" type="T_OPERATIONS"></xs:element>
+            </xs:sequence>
+            <xs:attribute name="rib" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="T_OPERATIONS">
+        <xs:sequence>
+            <xs:element name="operation"   maxOccurs="unbounded" type="T_OPERATION"></xs:element>
+        </xs:sequence>
+        <xs:attribute name="dateDebut" type="xs:date" use="required"/>
+        <xs:attribute name="dateFin" type="xs:date" use="required"/>
+    </xs:complexType>
+    <xs:complexType name="T_OPERATION">
+        <xs:attribute name="type" use="required">
+            <xs:simpleType>
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="CREDIT"/>
+                    <xs:enumeration value="DEBIT"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="date" type="xs:date" use="required"/>
+        <xs:attribute name="montant" type="xs:double" use="required"></xs:attribute>
+        <xs:attribute name="description" type="xs:string" use="optional"></xs:attribute>
+    </xs:complexType>
+</xs:schema>

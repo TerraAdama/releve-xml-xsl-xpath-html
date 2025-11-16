@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<releve xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="file:/D:/enset/xml%20et%20web-services/releve-xml-svg/releve.xsd" rib="3687387782783772399832">
+    <dateReleve>2024-10-01</dateReleve>
+    <solde>67380</solde>
+    <operations dateDebut="2024-10-01" dateFin="2024-10-31">
+        <operation type="CREDIT" date="2024-10-01" montant="9000" description="Vers Espèce"></operation>
+        <operation type="DEBIT" date="2024-10-02" montant="3400" description="Chèque Guichet"></operation>
+        <operation type="DEBIT" date="2024-10-15" montant="120" description="Prélèvement Assurence"></operation>
+        <operation type="CREDIT" date="2024-10-25" montant="70000" description="Virement"></operation>
+    </operations>
+</releve>
